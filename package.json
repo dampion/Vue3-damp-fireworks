@@ -2,7 +2,8 @@
   "name": "vue3-damp-fireworks",
   "description": "A Vue3 based fireworks component",
   "author": "dampion <evanchen79@gmail.com>",
-  "version": "1.0.6",
+  "version": "2.0.0",
+  "packageManager": "pnpm@11.25.0",
   "keywords": [
     "vue3",
     "firework",
@@ -12,26 +13,34 @@
     "烟火",
     "爆竹"
   ],
-  "files": ["dist"],
-  "main": "./dist/vue3-damp-fireworks.umd.js",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/vue3-damp-fireworks.umd.cjs",
   "module": "./dist/vue3-damp-fireworks.es.js",
   "exports": {
     ".": {
       "import": "./dist/vue3-damp-fireworks.es.js",
-      "require": "./dist/vue3-damp-fireworks.umd.js"
-    }
+      "require": "./dist/vue3-damp-fireworks.umd.cjs"
+    },
+    "./style.css": "./dist/vue3-damp-fireworks.css"
   },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "vue": "^3.2.37"
+  "peerDependencies": {
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^3.0.0",
-    "vite": "^3.0.0"
+    "@rolldown/binding-wasm32-wasi": "1.4.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.2",
+    "vue": "^3.5.47"
   }
 }

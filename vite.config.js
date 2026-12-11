@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import path from 'path'
+import { fileURLToPath, URL } from 'node:url'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -9,14 +9,17 @@ export default defineConfig({
   },
   plugins: [vue()],
   build: {
+    // Keep library CSS readable and avoid platform-specific CSS minifier binaries.
+    cssMinify: false,
     lib: {
-      entry: path.resolve(__dirname, 'src/components/index.js'),
-      name: 'vue-damp-fireworks',
-      fileName: (format) => `vue-damp-fireworks.${format}.js`
+      entry: fileURLToPath(new URL('./src/components/index.js', import.meta.url)),
+      name: 'VueDampFireworks',
+      fileName: (format) => `vue3-damp-fireworks.${format}.${format === 'umd' ? 'cjs' : 'js'}`
     },
     rollupOptions: {
       external: ['vue'],
       output: {
+        exports: 'named',
         globals: {
           vue: 'Vue'
         }

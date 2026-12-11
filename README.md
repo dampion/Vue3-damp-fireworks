@@ -1,5 +1,5 @@
-# vue3-damp-firework
-The interesting component for Vue developers.
+# vue3-damp-fireworks
+A lightweight, high-DPI canvas fireworks component for Vue 3.
 <!-- <p align="center"><img src="/dampion/Vue-damp-fireworks/raw/master/public/fireworks.gif" alt="Vue dampion fireworks"></p> -->
 
 ## Contribution Guide
@@ -13,10 +13,10 @@ or
 npm install vue-damp-fireworks
 ```
 
-#### Vue3
+#### Vue 3
 ```bash
 # install packages
-yarn add vue3-damp-fireworks
+pnpm add vue3-damp-fireworks
 or
 npm install vue3-damp-fireworks
 ```
@@ -40,7 +40,8 @@ Vue.use(VueFireworks)
 # global registered in main.js 
 import { createApp } from 'vue'
 import App from './App.vue'
-import VueFireworks from 'vue3-damp-fireworks'
+import VueFireworks, { Fireworks } from 'vue3-damp-fireworks'
+import 'vue3-damp-fireworks/style.css'
 createApp(App).use(VueFireworks)
 
 # Usage in .vue
@@ -49,6 +50,9 @@ createApp(App).use(VueFireworks)
 <vue-damp-fireworks :boxHeight="500" :boxWidth="500">
     <p>add any element you want</p>
 </vue-damp-fireworks>
+
+<!-- Or import the component directly -->
+<Fireworks />
 ```
 Noted:
 ```javascript
@@ -69,9 +73,11 @@ All parameters are optional and fireworks determines the default value of each p
 
 | Prop Name       | vue-damp-fireworks Doc & Description                                                     | Type                   | default |
 | :-------------- | :--------------------------------------------------------------------------------------- | :--------------------- | :------ |
-| boxHeight       | decides the height of the component                                                      | `Number`               | 500     |
-| boxWidth        | decides the width of the component                                                       | `Number`               | 500     |
-| duration        | decides the duration(ms) of the animation                                                | `Number`               |         |
+| boxHeight       | Canvas height; defaults to the viewport height                                           | `Number`               | viewport |
+| boxWidth        | Canvas width; defaults to the viewport width                                             | `Number`               | viewport |
+| duration        | Stops automatic launches after this many milliseconds; clicks still work                 | `Number`               | `0` |
+
+The component exposes a `launch(x?, y?)` method through its template ref. It supports multiple instances, cleans up its animation on unmount, and is safe to import during SSR.
 
 
 ## Demo Page
